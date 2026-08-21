@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== Recall 极简蓝调基础 ===== */
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-page text-t1 font-sans;
+    font-family:
+      'PingFang SC',
+      'DingTalk JinBuTi',
+      'SF Pro Text',
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      'Microsoft YaHei',
+      sans-serif;
+    line-height: 1.65;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center gap-1.5 rounded-btn px-4 py-2 text-sm cursor-pointer border border-transparent transition-colors;
+    font-family: inherit;
+  }
+  .btn-primary {
+    @apply btn bg-brand text-white;
+  }
+  .btn-primary:hover {
+    @apply bg-brand-hover;
+  }
+  .btn-secondary {
+    @apply btn bg-white text-brand border-brand;
+  }
+  .btn-secondary:hover {
+    @apply bg-page;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-brand;
+  }
+  .input {
+    @apply text-sm px-3 py-2 rounded-btn border border-line bg-white text-t1;
+    font-family: inherit;
+  }
+  .input::placeholder {
+    @apply text-t3;
+  }
+  .input:focus {
+    @apply outline-none border-brand;
+  }
+  .card {
+    @apply bg-surface border border-line rounded-card;
+  }
+  .tagpill {
+    @apply inline-flex items-center gap-1 text-xs px-2.5 py-0.5 rounded-tag bg-page text-t2 border border-line whitespace-nowrap;
+  }
+  .mini {
+    @apply text-xs px-3 py-1.5 rounded-btn border border-line bg-white text-t2 cursor-pointer transition-colors;
+    font-family: inherit;
+  }
+  .mini:hover {
+    @apply border-brand text-brand;
+  }
+  .mini-danger:hover {
+    @apply border-err text-err;
+  }
+}
+
+/* 移动端底部 tab 触控区 */
+.tab-item {
+  @apply flex-1 flex flex-col items-center gap-0.5 py-1 cursor-pointer text-[11px] text-t3;
+}
+.tab-item.on {
+  @apply text-brand;
+}
