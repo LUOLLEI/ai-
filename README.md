@@ -91,7 +91,7 @@ recall/
 ### 1. 克隆仓库
 
 ```bash
-git clone https://github.com/LUOLLEI/ai-recall.git
+git clone https://github.com/LUOLLEI/ai-.git
 cd ai-recall
 ```
 
@@ -260,7 +260,26 @@ Copyright (c) 2026 Recall contributors
 
 ---
 
-## 十、路线图
+## 十、云端部署（腾讯云 CloudBase）
+
+Recall 已部署至腾讯云 CloudBase，可直接访问：
+
+| 服务 | 地址 |
+|------|------|
+| 前端（网站） | https://recall-frontend-lll-d6gqexpfha6475f55.webapps.tcloudbase.com |
+| 后端 API | https://recall-backend-300404-8-1472329916.sh.run.tcloudbase.com |
+
+**部署架构**
+- 前端：Vite 构建产物 → CloudBase 静态托管（独立子域名）；通过 `VITE_API_BASE` 环境变量指向后端 `/api` 前缀，已配置 CORS 跨域放行。
+- 后端：Docker 容器（FastAPI + Uvicorn，监听 `$PORT`）→ CloudBase 云托管（CloudRun）；模型密钥经环境变量 `DEEPSEEK_API_KEY` / `DEEPSEEK_BASE_URL` / `DEEPSEEK_MODEL` 注入，不进代码仓库。
+
+**注意事项**
+- 容器内的 SQLite / ChromaDB 数据目录在实例重启后会被重置（演示数据会自动重新播种）；如需持久化，请改用 CloudBase MySQL / PostgreSQL。
+- 在线「模型设置」页同样可热更新供应商配置。
+
+---
+
+## 十一、路线图
 
 - [ ] 多用户 / 账号体系
 - [ ] 微信小程序端
